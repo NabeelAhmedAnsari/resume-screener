@@ -1,0 +1,387 @@
+{% load extra_filters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results — {{ resume.candidate_name }}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f3;
+      color: #1a1a1a;
+      min-height: 100vh;
+      padding: 32px 24px;
+    }
+
+    .page { max-width: 720px; margin: 0 auto; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .back-link {
+      font-size: 13px;
+      color: #666;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .back-link:hover { color: #1a1a1a; }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    /* Candidate header */
+    .candidate-card {
+      background: #fff;
+      border: 1px solid #e5e5e3;
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #ede9fe;
+      color: #4f46e5;
+      font-size: 18px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .candidate-name {
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .candidate-meta {
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* Stats row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid #e5e5e3;
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* Section card */
+    .section-card {
+      background: #fff;
+      border: 1px solid #e5e5e3;
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 16px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: #888;
+    }
+
+    .badge {
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .badge-purple {
+      background: #ede9fe;
+      color: #4f46e5;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      padding: 5px 13px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .no-skills {
+      font-size: 13px;
+      color: #aaa;
+    }
+
+    /* Raw text */
+    .raw-text {
+      background: #f9f9f7;
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 12.5px;
+      line-height: 1.8;
+      color: #444;
+      max-height: 240px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Job matches */
+    .match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0f0ee;
+    }
+
+    .match-row:last-child { border-bottom: none; }
+
+    .match-left { flex: 1; }
+
+    .match-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .match-company {
+      font-size: 13px;
+      color: #888;
+    }
+
+    .match-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .score-bar-wrap {
+      width: 80px;
+      height: 6px;
+      background: #f0f0ee;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .score-bar {
+      height: 100%;
+      border-radius: 3px;
+      transition: width .6s ease;
+    }
+
+    .score-val {
+      font-size: 15px;
+      font-weight: 500;
+      min-width: 42px;
+      text-align: right;
+    }
+
+    .score-high { color: #047857; }
+    .score-mid  { color: #b45309; }
+    .score-low  { color: #b91c1c; }
+
+    .bar-high { background: #10b981; }
+    .bar-mid  { background: #f59e0b; }
+    .bar-low  { background: #ef4444; }
+
+    .no-matches {
+      font-size: 14px;
+      color: #aaa;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .upload-again {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 9px 18px;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity .15s;
+    }
+
+    .upload-again:hover { opacity: .85; }
+
+    @media (max-width: 520px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .candidate-card { flex-direction: column; align-items: flex-start; }
+      .score-bar-wrap { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="top-bar">
+    <a href="/" class="back-link">← Upload another</a>
+    <div class="eyebrow">Resume Screener</div>
+  </div>
+
+  <!-- Candidate header -->
+  <div class="candidate-card">
+    <div class="avatar">
+      {{ resume.candidate_name|first|upper }}
+    </div>
+    <div>
+      <div class="candidate-name">{{ resume.candidate_name }}</div>
+      <div class="candidate-meta">
+        {% if resume.email %}{{ resume.email }} · {% endif %}
+        Uploaded {{ resume.uploaded_at|date:"N j, Y · g:i A" }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  {% with skill_list=resume.extracted_skills|default:"" %}
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val">{{ resume.raw_text|length|default:"0" }}</div>
+      <div class="stat-lbl">Characters extracted</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">{{ matches|length }}</div>
+      <div class="stat-lbl">Jobs matched</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">
+        {% if resume.extracted_skills %}
+          {{ resume.extracted_skills|split:","|length }}
+        {% else %}
+          0
+        {% endif %}
+      </div>
+      <div class="stat-lbl">Skills found</div>
+    </div>
+  </div>
+  {% endwith %}
+
+  <!-- Skills -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">Detected skills</div>
+      {% if resume.extracted_skills %}
+      <span class="badge badge-purple">{{ resume.extracted_skills|split:","|length }} found</span>
+      {% endif %}
+    </div>
+    <div class="skills-grid">
+      {% if resume.extracted_skills %}
+        {% for skill in resume.extracted_skills|split:"," %}
+          <span class="skill-tag">{{ skill|strip }}</span>
+        {% endfor %}
+      {% else %}
+        <span class="no-skills">No skills detected — check your resume has clear skill keywords.</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Job matches -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">Job matches</div>
+      <span class="badge badge-purple">Ranked by ATS score</span>
+    </div>
+
+    {% if matches %}
+      {% for match in matches %}
+      <div class="match-row">
+        <div class="match-left">
+          <div class="match-title">{{ match.job.title }}</div>
+          <div class="match-company">{{ match.job.company|default:"Company not specified" }}</div>
+        </div>
+        <div class="match-right">
+          <div class="score-bar-wrap">
+            <div class="score-bar {% if match.score >= 60 %}bar-high{% elif match.score >= 35 %}bar-mid{% else %}bar-low{% endif %}"
+                 style="width: {{ match.score }}%"></div>
+          </div>
+          <div class="score-val {% if match.score >= 60 %}score-high{% elif match.score >= 35 %}score-mid{% else %}score-low{% endif %}">
+            {{ match.score|floatformat:1 }}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="no-matches">
+        No job descriptions added yet.<br>
+        <a href="/admin/core/jobdescription/add/" style="color:#4f46e5;font-size:13px;">Add jobs in the admin panel →</a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Raw text -->
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title">Extracted text</div>
+    </div>
+    <div class="raw-text">{{ resume.raw_text|default:"No text extracted." }}</div>
+  </div>
+
+  <a href="/" class="upload-again">↑ Upload another resume</a>
+
+</div>
+
+</body>
+</html>

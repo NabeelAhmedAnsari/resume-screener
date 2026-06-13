@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Screener</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f3;
+      color: #1a1a1a;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      background: #fff;
+      border-bottom: 1px solid #e5e5e3;
+    }
+
+    .nav-logo {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .nav-logo span { color: #4f46e5; }
+
+    .nav-link {
+      font-size: 14px;
+      color: #666;
+      text-decoration: none;
+    }
+
+    .nav-link:hover { color: #1a1a1a; }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 90px 24px 60px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      background: #ede9fe;
+      color: #4f46e5;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -.5px;
+    }
+
+    h1 span { color: #4f46e5; }
+
+    .hero-sub {
+      font-size: 17px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 36px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: #4f46e5;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background .15s, transform .15s;
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: #fff;
+      color: #1a1a1a;
+      font-size: 15px;
+      font-weight: 500;
+      border-radius: 10px;
+      text-decoration: none;
+      border: 1px solid #e5e5e3;
+      margin-left: 12px;
+      transition: background .15s;
+    }
+
+    .btn-secondary:hover { background: #f5f5f3; }
+
+    /* FEATURES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      max-width: 860px;
+      margin: 60px auto;
+      padding: 0 24px;
+    }
+
+    .feature-card {
+      background: #fff;
+      border: 1px solid #e5e5e3;
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .feature-icon {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+
+    .feature-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .feature-desc {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    /* HOW IT WORKS */
+    .steps-section {
+      background: #fff;
+      border-top: 1px solid #e5e5e3;
+      border-bottom: 1px solid #e5e5e3;
+      padding: 60px 24px;
+    }
+
+    .steps-section h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 40px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .step {
+      text-align: center;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      background: #ede9fe;
+      color: #4f46e5;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: #888;
+      line-height: 1.6;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      padding: 70px 24px;
+    }
+
+    .cta h2 {
+      font-size: 30px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      font-size: 15px;
+      color: #888;
+      margin-bottom: 28px;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: #aaa;
+      border-top: 1px solid #e5e5e3;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Resume<span>Screener</span></div>
+    <a href="/admin/" class="nav-link">Recruiter login →</a>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">✦ Powered by NLP + TF-IDF</div>
+    <h1>Get matched to the <span>right jobs</span> instantly</h1>
+    <p class="hero-sub">
+      Upload your resume and our AI automatically extracts your skills,
+      scores you against job descriptions, and shows your best matches — in seconds.
+    </p>
+    <a href="/upload/" class="btn-primary">
+      Upload your resume →
+    </a>
+    <a href="/admin/" class="btn-secondary">
+      Recruiter panel
+    </a>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-icon">📄</div>
+      <div class="feature-title">PDF & DOCX support</div>
+      <div class="feature-desc">Upload any resume format — we extract text from both PDF and Word documents.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧠</div>
+      <div class="feature-title">Skill extraction</div>
+      <div class="feature-desc">NLP automatically detects 50+ technical and soft skills from your resume text.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <div class="feature-title">ATS scoring</div>
+      <div class="feature-desc">TF-IDF cosine similarity scores your resume against every job — 0 to 100.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <div class="feature-title">Ranked matches</div>
+      <div class="feature-desc">See all job matches ranked by score so you know exactly where you stand.</div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="steps-section">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Upload resume</div>
+        <div class="step-desc">Drop your PDF or DOCX file into the uploader.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Text extraction</div>
+        <div class="step-desc">We parse your file and extract all the raw text automatically.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Skill detection</div>
+        <div class="step-desc">NLP scans the text and identifies your technical skills.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Job matching</div>
+        <div class="step-desc">TF-IDF scores your resume against all open positions.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-title">See results</div>
+        <div class="step-desc">View your ranked job matches with ATS scores instantly.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>Ready to find your match?</h2>
+    <p>Upload your resume and get your results in under 30 seconds.</p>
+    <a href="/upload/" class="btn-primary">Get started — it's free →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    Built with Django · NLP · TF-IDF · scikit-learn
+  </footer>
+
+</body>
+</html>

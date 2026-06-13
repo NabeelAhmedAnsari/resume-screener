@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Resume — Resume Screener</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f5f5f3;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #e5e5e3;
+      padding: 40px;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #444;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #fafafa;
+      margin-bottom: 18px;
+      transition: border-color .15s, box-shadow .15s;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 3px rgba(79,70,229,.1);
+      background: #fff;
+    }
+
+    .upload-zone {
+      border: 1.5px dashed #d0d0cc;
+      border-radius: 12px;
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .15s;
+      background: #fafafa;
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.dragover {
+      border-color: #4f46e5;
+      background: #f0effe;
+    }
+
+    .upload-zone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+
+    .upload-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .upload-title {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .upload-hint {
+      font-size: 13px;
+      color: #999;
+    }
+
+    .file-chosen {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 6px 12px;
+      background: #ecfdf5;
+      color: #047857;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .file-chosen.visible { display: inline-flex; }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background: #1a1a1a;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity .15s;
+    }
+
+    button[type="submit"]:hover { opacity: .85; }
+    button[type="submit"]:disabled { opacity: .35; cursor: not-allowed; }
+
+    .messages { margin-bottom: 20px; }
+
+    .msg {
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .msg.error {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+
+    .msg.success {
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #f0f0ee;
+      margin: 28px 0;
+    }
+
+    .admin-link {
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+    }
+
+    .admin-link a {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .admin-link a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="eyebrow">Resume Screener</div>
+  <h1>Upload your resume</h1>
+  <p class="sub">We'll extract your skills and match you against open job positions automatically.</p>
+
+  {% if messages %}
+  <div class="messages">
+    {% for message in messages %}
+    <div class="msg {{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <form method="POST" enctype="multipart/form-data" id="uploadForm">
+    {% csrf_token %}
+
+    <label class="field-label" for="name">Full name</label>
+    <input type="text" id="name" name="name" placeholder="e.g. Priya Sharma" required>
+
+    <label class="field-label" for="email">Email address</label>
+    <input type="email" id="email" name="email" placeholder="e.g. priya@email.com">
+
+    <label class="field-label">Resume file</label>
+    <div class="upload-zone" id="uploadZone">
+      <input type="file" name="resume_file" id="resumeFile" accept=".pdf,.docx" required>
+      <div class="upload-icon">📄</div>
+      <div class="upload-title">Click to browse or drag & drop</div>
+      <div class="upload-hint">PDF or DOCX · max 5 MB</div>
+      <div class="file-chosen" id="fileChosen">
+        ✓ <span id="fileNameDisplay"></span>
+      </div>
+    </div>
+
+    <button type="submit" id="submitBtn">Analyse resume</button>
+  </form>
+
+  <hr class="divider">
+
+  <div class="admin-link">
+    Recruiter? <a href="/admin/">Open admin panel →</a>
+  </div>
+</div>
+
+<script>
+  const zone = document.getElementById('uploadZone');
+  const fileInput = document.getElementById('resumeFile');
+  const fileChosen = document.getElementById('fileChosen');
+  const fileNameDisplay = document.getElementById('fileNameDisplay');
+  const submitBtn = document.getElementById('submitBtn');
+
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    if (file) {
+      fileNameDisplay.textContent = file.name;
+      fileChosen.classList.add('visible');
+    }
+  });
+
+  zone.addEventListener('dragover', e => {
+    e.preventDefault();
+    zone.classList.add('dragover');
+  });
+
+  zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      fileInput.files = e.dataTransfer.files;
+      fileNameDisplay.textContent = file.name;
+      fileChosen.classList.add('visible');
+    }
+  });
+
+  document.getElementById('uploadForm').addEventListener('submit', () => {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Analysing…';
+  });
+</script>
+
+</body>
+</html>
